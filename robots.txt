@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://talaan-dev.github.io/sitemap.xml

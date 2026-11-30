@@ -1,0 +1,12 @@
+# talaan-dev.github.io
+
+The root of https://talaan-dev.github.io/: a one-page introduction to
+[Talaan](https://github.com/talaan-dev/talaan), `robots.txt`, and the sitemap index that points
+search engines at the [docs](https://talaan-dev.github.io/docs/) (built from
+[talaan-dev/docs](https://github.com/talaan-dev/docs)).
+
+Plain static files: no build, no scripts, no trackers. The page's Content Security Policy allows
+only its own stylesheet and images.
+
+Also kept here: the Google Search Console verification file (`google*.html`). Don't delete it, or
+the site's Search Console property stops being verified.
