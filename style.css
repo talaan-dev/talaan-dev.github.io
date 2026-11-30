@@ -27,3 +27,6 @@ pre { background: var(--surface); border: 1px solid var(--line); border-radius: 
   padding: .9rem 1rem; overflow-x: auto; font-size: .9rem; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 footer { color: var(--muted); font-size: .9rem; padding: 3rem 16px 2rem; }
+@media (prefers-color-scheme: dark) {
+  .actions a.primary { color: #1b1108; } /* white on #d98a5f fails AA */
+}
