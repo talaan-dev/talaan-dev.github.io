@@ -40,14 +40,21 @@
   <section>
     <h2>See it</h2>
     <p>The optional modern web UI (0.6.0): an org chart with a time slider that shows the
-      organisation as it was at any past moment, and self-service for each person's profile and password.</p>
+      organisation as it was at any past moment, and for each person their own profile page and a
+      password change that shows the server's rules as they type.</p>
     <figure>
-      <!-- TODO (Louie): <source srcset="images/org-dark.png" media="(prefers-color-scheme: dark)"> -->
+      <picture>
+      <source srcset="images/org-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
       <img src="images/org.png" width="1440" height="900" loading="lazy"
         alt="The org view of Talaan's modern web UI: a chart of 14 people, from the chief executive down to engineers, with a slider below it set to now, showing the latest of 23 changes.">
+      </picture>
       <figcaption>Who reports to whom, now. Move the slider back, one change at a time, to see it as it was.</figcaption>
     </figure>
-    <!-- TODO (Louie): profile.png, with alt text -->
+    <figure>
+      <img src="images/profile.webp" width="1440" height="900" loading="lazy"
+        alt="Carla Ramos's own Me page as an ordinary user: her username, email, department and manager (Paolo Garcia), her group (engineering), her history (joined as a frontend engineer, then moved to Paolo Garcia's team), her team (Dan Aquino and Kai Lim) and a Change password button; the menu shows only Org and Me.">
+      <figcaption>An ordinary user sees the org chart and their own page, history included.</figcaption>
+    </figure>
     <p><a href="/docs/guides/choosing-a-web-ui.html">Choosing a web UI</a></p>
   </section>
 

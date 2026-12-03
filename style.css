@@ -33,3 +33,4 @@ footer { color: var(--muted); font-size: .9rem; padding: 3rem 16px 2rem; }
 figure { margin: 1.25rem 0; }
 figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
 figcaption { color: var(--muted); font-size: .9rem; margin-top: .5rem; }
+picture { display: block; }
