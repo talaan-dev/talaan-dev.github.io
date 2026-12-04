@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Introducing Talaan: an LDAP directory that remembers every change</title>
+<meta name="description" content="Talaan is an open-source LDAPv3 and SCIM 2.0 directory server in Rust. It keeps every change, so you can search the directory as it was at any past time. Try it in five minutes.">
+<link rel="canonical" href="https://talaan-dev.github.io/news/introducing-talaan.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Talaan">
+<meta property="og:title" content="Introducing Talaan: an LDAP directory that remembers every change">
+<meta property="og:description" content="An open-source LDAPv3 and SCIM 2.0 directory server that keeps every change. Try it in five minutes.">
+<meta property="og:url" content="https://talaan-dev.github.io/news/introducing-talaan.html">
+<meta property="og:image" content="https://talaan-dev.github.io/social.png">
+<meta property="og:image:alt" content="Talaan: an LDAP directory that remembers every change">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <header>
+    <p class="brand"><a href="/"><img src="../favicon.svg" alt="" width="32" height="32"> Talaan</a> · <a href="./">News</a></p>
+    <h1>Introducing Talaan: an LDAP directory that remembers every change</h1>
+    <p class="lead"><time datetime="2026-12-04">4 December 2026</time></p>
+  </header>
+
+  <p><strong>Talaan</strong> is an open-source directory server, written in Rust. It holds an
+    organisation's people, groups and passwords, so that other systems (Wi-Fi, VPN, email, Git
+    hosting, dashboards, single sign-on) can check who someone is. It speaks LDAPv3, which those
+    systems already use, plus SCIM 2.0 and a REST API, all over one store.</p>
+
+  <p>It is for the people who run their own logins: homelabs, small and medium organisations, and
+    platform teams on Kubernetes. SSSD, Gitea, Grafana, Authentik, Nextcloud and Keycloak log in
+    against it over LDAP, and these logins are tested end to end.</p>
+
+  <section>
+    <h2>What sets it apart</h2>
+    <ul>
+      <li><strong>It keeps every change.</strong> Search the directory as it was at any past time,
+        from an ordinary <code>ldapsearch</code>; read who changed an entry, when, and what; restore
+        to a point in time. Nothing needs preparing in advance.
+        <a href="/docs/guides/time-travel.html">Time travel</a>.</li>
+      <li><strong>A modern web UI, if you want it.</strong> An org chart, each person's own page with
+        a password change, and for directory managers a time scrubber that shows the organisation on
+        any past date. The classic UI stays the default; one setting switches.
+        <a href="/docs/guides/choosing-a-web-ui.html">Choosing a web UI</a>.</li>
+      <li><strong>Safe out of the box.</strong> Password rules on every path, a password hash you can
+        only make stronger, must change at next login, search limits on, and only the administrator
+        unlocks or disables accounts. Every login is counted by protocol and transport, so you can
+        see which clients still send passwords in clear text.
+        <a href="/docs/guides/security.html">Security</a>.</li>
+      <li><strong>Simple to run.</strong> One binary and one TOML file. High availability is a Raft
+        cluster with automatic failover, where any member accepts writes; on Kubernetes, it is a few
+        Helm values. <a href="/docs/about/what-makes-us-different.html">Why Talaan</a> compares it,
+        point by point and from each project's own documentation, with OpenLDAP, 389 DS, Active
+        Directory, lldap, Kanidm and others.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Try it in five minutes</h2>
+<pre><code>docker run -d --name talaan -p 3389:3389 -p 8080:8080 -v talaan:/var/lib/talaan \
+  -e TALAAN_SUFFIX=dc=example,dc=org \
+  -e TALAAN_ADMIN_PASSWORD='a-long-admin-passphrase' ghcr.io/talaan-dev/talaan:0.6.2</code></pre>
+    <p>Then follow the <a href="/docs/guides/first-steps.html">first steps</a>: add a user, search
+      the directory as it was a minute ago, and open the web UI at <code>/ui</code>. On Kubernetes,
+      use the <a href="/docs/install/kubernetes.html">Helm chart</a>. Binaries for Linux, macOS and
+      Windows are on the <a href="https://github.com/talaan-dev/talaan/releases">releases page</a>.</p>
+  </section>
+
+  <section>
+    <h2>Where it stands</h2>
+    <p>Talaan is young: its first release was on 29 November 2026, and it has a small team. It is
+      tested, but it does not have the decades of production use that OpenLDAP and 389 DS have. It
+      has no Kerberos, Group Policy or Windows domain join, and none is planned.</p>
+    <p>Security problems are handled in the open: fixes are listed in the release notes and the
+      <a href="/docs/reference/changelog.html">changelog</a>, the serious ones with a published GitHub
+      Security Advisory, most recently two Low advisories fixed in 0.6.2.
+      <a href="/docs/reference/security-advisories.html">Security advisories</a>.</p>
+    <p>Next, in 0.7.0: compaction for clusters. Further out: per-member certificates in place of
+      the shared cluster secret (being designed), and time travel in the modern UI for everyone.
+      <a href="/docs/about/where-we-are.html">Where we are</a> lists every open item and its plan.</p>
+  </section>
+</main>
+<footer>
+  <p>Apache-2.0 · <a href="https://github.com/talaan-dev">github.com/talaan-dev</a> ·
+    <a href="/docs/reference/changelog.html">Changelog</a></p>
+</footer>
+</body>
+</html>
